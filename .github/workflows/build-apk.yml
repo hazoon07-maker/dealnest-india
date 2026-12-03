@@ -21,7 +21,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
 
       - name: Extract app project
         run: unzip -q dealnest_india_android_source_with_apk_builder.zip -d extracted
