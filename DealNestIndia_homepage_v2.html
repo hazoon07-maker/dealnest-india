@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover useful product finds, practical buying guides and smart shopping ideas at DealNest India.">
+  <meta name="theme-color" content="#0755a6">
+  <title>DealNest India | Smart Shopping. Better Choices.</title>
+  <style>
+    :root{
+      --navy:#073b78;--blue:#0866c6;--blue2:#0b83df;--pale:#eaf5ff;
+      --ink:#142b4d;--muted:#61738b;--line:#dce9f7;--white:#fff;
+      --yellow:#ffd43b;--coral:#ff8a65;--green:#16845b;--shadow:0 12px 32px rgba(15,69,128,.10)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .wrap{width:min(1160px,92%);margin:auto}
+    .topline{background:var(--navy);color:#fff;font-size:.83rem}
+    .topline .wrap{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .topline strong{color:var(--yellow)}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .head-main{display:grid;grid-template-columns:auto minmax(220px,1fr) auto;align-items:center;gap:24px;padding:17px 0}
+    .logo{font-weight:900;font-size:1.55rem;letter-spacing:-1px;color:var(--navy);white-space:nowrap}
+    .logo span{color:var(--blue2)}
+    .logo-mark{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:7px;border-radius:12px;background:linear-gradient(135deg,#dff1ff,#fff0b8);vertical-align:middle}
+    .search{display:flex;min-width:0;border:2px solid #c8def4;border-radius:999px;overflow:hidden;background:#fff}
+    .search input{width:100%;min-width:0;border:0;outline:0;padding:13px 17px;color:var(--ink)}
+    .search button{border:0;background:var(--blue);color:#fff;padding:0 20px;font-weight:800;cursor:pointer}
+    .head-links{display:flex;gap:16px;font-size:.9rem;font-weight:700;color:var(--navy)}
+    .head-links a:hover,.nav a:hover{color:var(--blue2)}
+    .nav{background:var(--navy);color:#fff}
+    .nav .wrap{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:48px;overflow-x:auto}
+    .nav a{padding:13px 12px;white-space:nowrap;font-size:.91rem;font-weight:700}
+    .nav a:first-child{background:var(--blue);border-radius:10px}
+    .hero{padding:30px 0 22px}
+    .hero-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:22px;padding:clamp(28px,5vw,58px);border-radius:28px;background:linear-gradient(115deg,#e7f5ff 0%,#d4eaff 55%,#fff1bd 100%);box-shadow:var(--shadow)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:.78rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+    h1{font-size:clamp(2.35rem,5vw,4.2rem);line-height:1.04;letter-spacing:-2px;color:var(--navy);margin:14px 0}
+    h1 span{color:var(--blue)}
+    .hero p{max-width:570px;color:#425d7d;line-height:1.7;font-size:1.06rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:850;cursor:pointer;transition:.2s}
+    .btn:hover{background:var(--navy);transform:translateY(-1px)}
+    .btn-yellow{background:var(--yellow);color:#183354}
+    .btn-yellow:hover{background:#ffc400;color:#183354}
+    .hero-art{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;transform:rotate(2deg)}
+    .hero-tile{min-height:112px;display:grid;place-items:center;text-align:center;padding:14px;border:1px solid #fff;border-radius:20px;background:rgba(255,255,255,.78);box-shadow:0 8px 22px #175b9410;font-size:2.3rem}
+    .hero-tile small{display:block;font-size:.83rem;font-weight:800;color:var(--navy);margin-top:5px}
+    section{padding:40px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:20px}
+    h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.7px;color:var(--navy);margin:0 0 6px}
+    .sub{color:var(--muted);margin:0;line-height:1.6}
+    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .cat{display:flex;align-items:center;gap:13px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 5px 16px #173c6608;font-weight:850;transition:.2s}
+    .cat:hover{transform:translateY(-3px);border-color:#8dc5f4;background:#f6fbff}
+    .cat-icon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:15px;background:var(--pale);font-size:1.6rem}
+    .featured{background:#f6faff}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .filter{border:1px solid #cfe2f5;border-radius:999px;background:#fff;color:var(--navy);padding:8px 14px;font-weight:750;cursor:pointer}
+    .filter.active,.filter:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .product{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 6px 18px #173c6608;transition:.2s}
+    .product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .product-visual{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#edf7ff,#fff7dd);font-size:4rem}
+    .product-body{display:flex;flex:1;flex-direction:column;padding:18px}
+    .tag{align-self:flex-start;border-radius:999px;background:#e9f4ff;color:var(--blue);padding:5px 9px;font-size:.7rem;font-weight:900;letter-spacing:.5px}
+    .product h3{margin:12px 0 7px;color:var(--navy);font-size:1.08rem}
+    .product p{margin:0 0 16px;color:var(--muted);font-size:.91rem;line-height:1.55}
+    .product .btn{width:100%;margin-top:auto;border-radius:12px;padding:11px}
+    .note{margin:16px 0 0;color:var(--muted);font-size:.82rem;line-height:1.6}
+    .guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .guide{padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}
+    .guide-icon{font-size:1.8rem}
+    .guide h3{margin:10px 0 7px;color:var(--navy)}
+    .guide p{margin:0;color:var(--muted);line-height:1.6;font-size:.92rem}
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .trust-item{padding:19px;border-radius:17px;background:#f0f8ff;text-align:center}
+    .trust-item b{display:block;color:var(--navy);margin:7px 0}
+    .trust-item p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .info-card{padding:22px;border:1px solid var(--line);border-radius:18px}
+    .info-card p{color:var(--muted);line-height:1.7;margin-bottom:0}
+    .disclosure{background:#fff8df;border:1px solid #f4df9d;padding:16px 18px;border-radius:14px;color:#665323;font-size:.88rem;line-height:1.65}
+    footer{background:#082e5d;color:#fff;padding:30px 0;margin-top:22px}
+    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .foot small{display:block;color:#c6d8ec;max-width:760px;line-height:1.7;margin-top:7px}
+    .foot-links{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:.9rem}
+    .empty{display:none;padding:25px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #b9d2ec;border-radius:15px}
+    @media(max-width:800px){
+      .head-main{grid-template-columns:1fr auto;gap:12px}.search{grid-column:1/-1;grid-row:2}.head-links{gap:10px}
+      .hero-panel{grid-template-columns:1fr}.hero-art{max-width:440px;width:100%;transform:none}
+      .categories{grid-template-columns:repeat(2,1fr)}.products,.guides{grid-template-columns:repeat(2,1fr)}
+      .nav .wrap{justify-content:flex-start}
+    }
+    @media(max-width:520px){
+      .topline .wrap{justify-content:center;text-align:center}.topline .wrap span:last-child{display:none}
+      .head-main{padding:12px 0}.logo{font-size:1.3rem}.head-links{font-size:.82rem}
+      .head-links a:last-child{display:none}.hero{padding-top:18px}.hero-panel{padding:25px 20px;border-radius:20px}
+      h1{letter-spacing:-1.2px}.hero-art{gap:8px}.hero-tile{min-height:88px;font-size:1.9rem}
+      section{padding:32px 0}.categories{gap:9px}.cat{padding:12px;font-size:.9rem;gap:9px}.cat-icon{width:40px;height:40px}
+      .products,.guides,.trust,.info-grid{grid-template-columns:1fr}.product-visual{height:130px}
+      .section-head{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"><div class="wrap"><span><strong>DealNest India</strong> · Smart shopping. Better choices.</span><span>Helpful finds for everyday life 🇮🇳</span></div></div>
+  <header>
+    <div class="wrap head-main">
+      <a class="logo" href="#" aria-label="DealNest India home"><span class="logo-mark">🛍️</span>DealNest <span>India</span></a>
+      <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search products and guides..." aria-label="Search products and guides">
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+      <nav class="head-links" aria-label="Quick links"><a href="#about">About</a><a href="#contact">Contact</a><a href="#disclosure">Disclosure</a></nav>
+    </div>
+    <nav class="nav" aria-label="Main navigation"><div class="wrap">
+      <a href="#">Home</a><a href="#categories">Categories</a><a href="#picks">Featured picks</a><a href="#guides">Buying guides</a><a href="#about">About us</a>
+    </div></nav>
+  </header>
+
+  <main>
+    <section class="hero"><div class="wrap">
+      <div class="hero-panel">
+        <div>
+          <div class="eyebrow">✨ Thoughtful finds for everyday life</div>
+          <h1>Smart finds.<br><span>Better shopping.</span></h1>
+          <p>Discover useful gadgets, home essentials, beauty favourites and everyday products. Explore helpful ideas and make more informed shopping choices with DealNest India.</p>
+          <a class="btn btn-yellow" href="#picks">Explore featured picks&nbsp; →</a>
+        </div>
+        <div class="hero-art" aria-label="Shopping categories">
+          <div class="hero-tile">🎧<small>Tech finds</small></div>
+          <div class="hero-tile">🏡<small>Home picks</small></div>
+          <div class="hero-tile">✨<small>Beauty finds</small></div>
+          <div class="hero-tile">🎒<small>Daily essentials</small></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="categories"><div class="wrap">
+      <div class="section-head"><div><h2>Shop by category</h2><p class="sub">Explore ideas for every part of your day.</p></div></div>
+      <div class="categories">
+        <a class="cat" href="#picks" data-category-link="Electronics"><span class="cat-icon">📱</span>Electronics</a>
+        <a class="cat" href="#picks" data-category-link="Fashion"><span class="cat-icon">👟</span>Fashion</a>
+        <a class="cat" href="#picks" data-category-link="Home"><span class="cat-icon">🏠</span>Home &amp; Kitchen</a>
+        <a class="cat" href="#picks" data-category-link="Beauty"><span class="cat-icon">💄</span>Beauty</a>
+      </div>
+    </div></section>
+
+    <section id="picks" class="featured"><div class="wrap">
+      <div class="section-head"><div><h2>Featured product ideas</h2><p class="sub">A starting point for discovering useful products.</p></div></div>
+      <div class="filters" aria-label="Filter products">
+        <button class="filter active" type="button" data-filter="All">All picks</button>
+        <button class="filter" type="button" data-filter="Electronics">Electronics</button>
+        <button class="filter" type="button" data-filter="Fashion">Fashion</button>
+        <button class="filter" type="button" data-filter="Home">Home &amp; Kitchen</button>
+        <button class="filter" type="button" data-filter="Beauty">Beauty</button>
+      </div>
+      <div class="products" id="productGrid">
+        <article class="product" data-category="Electronics" data-search="wireless headphones earbuds audio music calls">
+          <div class="product-visual">🎧</div><div class="product-body"><span class="tag">ELECTRONICS</span><h3>Wireless headphones</h3><p>Things to consider when choosing headphones for music, calls and daily listening.</p><a class="btn" href="https://www.amazon.in/s?k=wireless+headphones" target="_blank" rel="noopener noreferrer">Explore on Amazon India ↗</a></div>
+        </article>
+        <article class="product" data-category="Home" data-search="insulated travel mug bottle kitchen commute">
+          <div class="product-visual">☕</div><div class="product-body"><span class="tag">HOME &amp; KITCHEN</span><h3>Insulated travel mug</h3><p>Explore features such as capacity, lid design and ease of cleaning before choosing.</p><a class="btn" href="https://www.amazon.in/s?k=insulated+travel+mug" target="_blank" rel="noopener noreferrer">Explore on Amazon India ↗</a></div>
+        </article>
+        <article class="product" data-category="Electronics" data-search="power bank portable charger battery phone">
+          <div class="product-visual">🔋</div><div class="product-body"><span class="tag">ELECTRONICS</span><h3>Portable power bank</h3><p>Compare capacity, charging speed, ports and device compatibility when shopping.</p><a class="btn" href="https://www.amazon.in/s?k=power+bank" target="_blank" rel="noopener noreferrer">Explore on Amazon India ↗</a></div>
+        </article>
+        <article class="product" data-category="Fashion" data-search="everyday backpack bag travel school fashion">
+          <div class="product-visual">🎒</div><div class="product-body"><span class="tag">FASHION</span><h3>Everyday backpack</h3><p>Look at comfort, compartments, material and size for your daily needs.</p><a class="btn" href="https://www.amazon.in/s?k=everyday+backpack" target="_blank" rel="noopener noreferrer">Explore on Amazon India ↗</a></div>
+        </article>
+        <article class="product" data-category="Beauty" data-search="makeup brush beauty personal care">
+          <div class="product-visual">🪞</div><div class="product-body"><span class="tag">BEAUTY</span><h3>Beauty essentials</h3><p>Explore product details, ingredients and suitability before making a choice.</p><a class="btn" href="https://www.amazon.in/s?k=beauty+essentials" target="_blank" rel="noopener noreferrer">Explore on Amazon India ↗</a></div>
+        </article>
+        <article class="product" data-category="Home" data-search="kitchen storage organiser home organisation">
+          <div class="product-visual">🧺</div><div class="product-body"><span class="tag">HOME &amp; KITCHEN</span><h3>Kitchen organisers</h3><p>Consider dimensions, material and how the organiser fits your space.</p><a class="btn" href="https://www.amazon.in/s?k=kitchen+organiser" target="_blank" rel="noopener noreferrer">Explore on Amazon India ↗</a></div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState">No matching items found. Try another search or category.</div>
+      <p class="note">These are sample product discovery links, not Amazon Associates Special Links. No prices, ratings or discounts are claimed. Replace these destinations with your own approved Special Links only after joining the Amazon Associates programme.</p>
+    </div></section>
+
+    <section id="guides"><div class="wrap">
+      <div class="section-head"><div><h2>Helpful buying guides</h2><p class="sub">Useful topics to help shoppers make informed choices.</p></div></div>
+      <div class="guides">
+        <article class="guide"><div class="guide-icon">📱</div><h3>Choosing everyday tech</h3><p>Learn which specifications and practical features to compare before buying gadgets.</p></article>
+        <article class="guide"><div class="guide-icon">🏡</div><h3>Making home shopping easier</h3><p>Simple considerations for choosing useful kitchen and home essentials.</p></article>
+        <article class="guide"><div class="guide-icon">🧴</div><h3>Beauty product basics</h3><p>Read labels, check ingredients and consider your own needs when comparing products.</p></article>
+      </div>
+      <p class="note">These are guide previews. Add original, detailed articles and real product research before applying to Amazon Associates.</p>
+    </div></section>
+
+    <section><div class="wrap">
+      <div class="section-head"><div><h2>Why visit DealNest India?</h2><p class="sub">A simple, helpful place to begin your product research.</p></div></div>
+      <div class="trust">
+        <div class="trust-item"><div>🔎</div><b>Easy discovery</b><p>Browse product ideas by category and search for topics.</p></div>
+        <div class="trust-item"><div>📘</div><b>Helpful information</b><p>Use practical buying guidance to compare what matters.</p></div>
+        <div class="trust-item"><div>🤝</div><b>Clear disclosures</b><p>We aim to be transparent about how this website may earn.</p></div>
+      </div>
+    </div></section>
+
+    <section id="about"><div class="wrap info-grid">
+      <div class="info-card"><h2>About DealNest India</h2><p>DealNest India is a product discovery website designed to share useful shopping ideas, practical buying tips and category-based recommendations. Our aim is to help visitors explore options and make informed choices.</p></div>
+      <div class="info-card" id="contact"><h2>Contact</h2><p>Have a question or suggestion about DealNest India? Add your business contact email here before publishing this page so visitors can reach you.</p></div>
+    </div></section>
+
+    <section id="privacy"><div class="wrap">
+      <h2>Privacy notice</h2>
+      <p class="sub">This starter page does not include an account system or contact form. If you later add analytics, forms, advertising or other tracking tools, update this notice to explain what information is collected, why it is used, and how visitors can contact you about privacy.</p>
+    </div></section>
+
+    <section id="disclosure"><div class="wrap">
+      <div class="disclosure"><strong>Affiliate disclosure:</strong> DealNest India may earn from qualifying purchases through affiliate links, at no extra cost to you. We are not currently displaying Amazon Associates Special Links in this starter page. Once accepted into the programme, use Amazon's required statement: “As an Amazon Associate I earn from qualifying purchases.” Keep the disclosure clear and close to affiliate links.</div>
+    </div></section>
+  </main>
+
+  <footer><div class="wrap foot">
+    <div><strong>DealNest India</strong><small>Smart shopping. Better choices.</small></div>
+    <nav class="foot-links" aria-label="Footer links"><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#disclosure">Affiliate disclosure</a></nav>
+    <small>Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. This website is independent and is not affiliated with or endorsed by Amazon.</small>
+  </div></footer>
+
+  <script>
+    const cards = [...document.querySelectorAll('.product')];
+    const filterButtons = [...document.querySelectorAll('.filter')];
+    const searchInput = document.getElementById('searchInput');
+    const emptyState = document.getElementById('emptyState');
+    let activeCategory = 'All';
+
+    function updateProducts(){
+      const term = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesCategory = activeCategory === 'All' || card.dataset.category === activeCategory;
+        const searchable = (card.dataset.search + ' ' + card.innerText).toLowerCase();
+        const matchesSearch = !term || searchable.includes(term);
+        const show = matchesCategory && matchesSearch;
+        card.style.display = show ? 'flex' : 'none';
+        if(show) visible++;
+      });
+      emptyState.style.display = visible ? 'none' : 'block';
+    }
+
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      activeCategory = button.dataset.filter;
+      filterButtons.forEach(item => item.classList.toggle('active', item === button));
+      updateProducts();
+    }));
+
+    document.querySelectorAll('[data-category-link]').forEach(link => link.addEventListener('click', () => {
+      activeCategory = link.dataset.categoryLink;
+      filterButtons.forEach(item => item.classList.toggle('active', item.dataset.filter === activeCategory));
+      updateProducts();
+    }));
+
+    document.getElementById('searchForm').addEventListener('submit', event => {
+      event.preventDefault();
+      activeCategory = 'All';
+      filterButtons.forEach(item => item.classList.toggle('active', item.dataset.filter === 'All'));
+      updateProducts();
+      document.getElementById('picks').scrollIntoView({behavior:'smooth'});
+    });
+    searchInput.addEventListener('input', updateProducts);
+  </script>
+</body>
+</html>
